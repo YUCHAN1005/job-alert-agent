@@ -1,0 +1,54 @@
+{
+  "user": "YUCHAN1005",
+  "repo_count": 19,
+  "skills": {
+    "ROS": {
+      "weight": 3.0,
+      "repo_count": 9
+    },
+    "로봇": {
+      "weight": 3.0,
+      "repo_count": 8
+    },
+    "협동로봇": {
+      "weight": 2.32,
+      "repo_count": 4
+    },
+    "자율주행·SLAM": {
+      "weight": 2.0,
+      "repo_count": 3
+    },
+    "머신비전": {
+      "weight": 2.81,
+      "repo_count": 6
+    },
+    "AI·딥러닝": {
+      "weight": 2.58,
+      "repo_count": 5
+    },
+    "임베디드": {
+      "weight": 3.0,
+      "repo_count": 9
+    },
+    "로봇 시뮬레이션": {
+      "weight": 2.58,
+      "repo_count": 5
+    },
+    "스마트팩토리": {
+      "weight": 2.0,
+      "repo_count": 3
+    },
+    "Python": {
+      "weight": 3.0,
+      "repo_count": 14
+    },
+    "C++": {
+      "weight": 2.58,
+      "repo_count": 5
+    },
+    "웹 백엔드": {
+      "weight": 2.58,
+      "repo_count": 5
+    }
+  }
+}
