@@ -167,11 +167,28 @@ def add_to_notion(job):
     if job["deadline"]:
         props["마감일"] = {"date": {"start": job["deadline"]}}
     body = {"parent": {"type": "data_source_id", "data_source_id": config.NOTION_DATA_SOURCE_ID}, "properties": props}
-    http_json(f"{NOTION_API}/pages", "POST", notion_headers(), body)
+    return http_json(f"{NOTION_API}/pages", "POST", notion_headers(), body)
+
+
+def check_notion():
+    """Notion 연결만 점검: DB 읽기 → 테스트 행 추가 → 바로 휴지통으로."""
+    if not os.environ.get("NOTION_TOKEN"):
+        sys.exit("NOTION_TOKEN 환경변수가 없습니다.")
+    ids = existing_ids()
+    print(f"[1/3] DB 읽기 성공 (기존 공고 {len(ids)}건)")
+    page = add_to_notion({
+        "id": "TEST", "title": "[연결 테스트] 곧 삭제됩니다", "company": "job-alert-agent", "url": "https://github.com",
+        "kind": "신입", "experience": "신입", "location": "", "deadline": None, "score": 0, "matched": ["ROS"],
+    })
+    print("[2/3] 테스트 행 추가 성공")
+    http_json(f"{NOTION_API}/pages/{page['id']}", "PATCH", notion_headers(), {"in_trash": True})
+    print("[3/3] 테스트 행 휴지통 이동 성공 → Notion 연결 정상")
 
 
 # ---------- 실행 ----------
 def main():
+    if os.environ.get("CHECK_NOTION") == "1":
+        return check_notion()
     key = os.environ.get("SARAMIN_ACCESS_KEY")
     if not key:
         sys.exit("SARAMIN_ACCESS_KEY 환경변수가 없습니다.")

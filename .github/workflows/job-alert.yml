@@ -4,7 +4,12 @@ on:
   schedule:
     - cron: "0 0 * * *"   # 09:00 KST
     - cron: "0 9 * * *"   # 18:00 KST
-  workflow_dispatch: {}    # Actions 탭에서 수동 실행
+  workflow_dispatch:       # Actions 탭에서 수동 실행
+    inputs:
+      check_notion:
+        description: "Notion 연결만 점검"
+        type: boolean
+        default: false
 
 jobs:
   run:
@@ -19,4 +24,5 @@ jobs:
         env:
           SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          CHECK_NOTION: ${{ inputs.check_notion && '1' || '' }}
         run: python main.py
